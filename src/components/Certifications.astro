@@ -59,11 +59,17 @@ const certs: Cert[] = [
     </div>
 
     <div class="certs-extra" data-reveal>
-      <span class="pill">
+      <a
+        class="pill"
+        href="https://certificates.apprenticeships.education.gov.uk/certificates/shared/5559ca1d-bda1-4346-9f17-518c3772ca99/standard"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span class="pill-dot" aria-hidden="true"></span>
         Level 4 Software Engineer
-        <span class="pill-status">In progress</span>
-      </span>
+        <span class="pill-status">Distinction</span>
+        <span class="cert-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -217,28 +223,40 @@ const certs: Cert[] = [
     gap: 10px;
     padding: 11px 20px;
     border-radius: 100px;
-    background: linear-gradient(180deg, #1a1214, #100c0d);
-    border: 1px solid rgba(196, 20, 20, 0.35);
+    background: linear-gradient(180deg, #131316, #0e0e11);
+    border: 1px solid var(--border-soft);
+    text-decoration: none;
+    transition: border-color 0.25s ease, transform 0.25s ease;
     font: 600 14px/1 var(--font-display);
     letter-spacing: -0.01em;
     color: var(--text-primary);
   }
 
+  .pill:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-3px);
+  }
+
+  .pill:hover .cert-arrow,
+  .pill:focus-visible .cert-arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent-bright);
+  }
+
   .pill-status {
     padding-left: 12px;
-    border-left: 1px solid rgba(196, 20, 20, 0.35);
+    border-left: 1px solid var(--border-soft);
     font: 500 11px/1 var(--font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--accent-bright);
+    color: var(--text-muted);
   }
 
   .pill-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--accent-bright);
-    box-shadow: 0 0 8px var(--accent);
+    background: var(--status-good);
   }
 
   @media (max-width: 640px) {
