@@ -1,0 +1,154 @@
+---
+type Qualification = { title: string; grade: string; detail: string; url: string };
+
+const qualifications: Qualification[] = [
+  {
+    title: 'Level 4 Software Developer',
+    grade: 'Distinction',
+    detail: 'Apprenticeship',
+    url: '/certificates/l4-software-engineer.pdf',
+  },
+  {
+    title: 'Level 3 Infrastructure Technician',
+    grade: 'Distinction',
+    detail: 'Apprenticeship',
+    url: '/certificates/l3-infrastructure-technician.pdf',
+  },
+];
+---
+
+<section class="edu" id="education">
+  <div class="inner edu-grid">
+    <div class="edu-head" data-reveal>
+      <p class="eyebrow">Education</p>
+      <h2 class="section-title">Apprenticeship-trained, then specialised.</h2>
+    </div>
+
+    <div class="edu-body">
+      <p data-reveal>
+        I started out as an IT apprentice, completing a Level 3 Infrastructure
+        Technician apprenticeship that gave me a broad grounding across IT:
+        coding logic, business processes, and on-premises and cloud
+        infrastructure. I then went on to a Level 4 Software Developer
+        apprenticeship, finishing both with a Distinction.
+      </p>
+
+      <div class="edu-list">
+        {qualifications.map((q, i) => (
+          <a
+            class="pill"
+            href={q.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal
+            data-delay={80 + i * 90}
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-title">{q.title}</span>
+            <span class="pill-status">{q.grade}</span>
+            <span class="pill-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu {
+    padding: 110px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--bg);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .edu-head .eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .edu-body p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 100px;
+    background: linear-gradient(180deg, #131316, #0e0e11);
+    border: 1px solid var(--border-soft);
+    text-decoration: none;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+    font: 600 14px/1 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .pill:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-3px);
+  }
+
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-good);
+  }
+
+  .pill-status {
+    padding-left: 12px;
+    border-left: 1px solid var(--border-soft);
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .pill-arrow {
+    flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--text-faint);
+    transition:
+      transform 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .pill:hover .pill-arrow,
+  .pill:focus-visible .pill-arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent-bright);
+  }
+
+  @media (max-width: 860px) {
+    .edu-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .edu {
+      padding: 78px 22px;
+    }
+  }
+</style>
