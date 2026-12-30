@@ -1,10 +1,11 @@
 ---
-type Badge = 'fundamentals' | 'associate' | 'github-copilot';
+type Badge = 'fundamentals' | 'associate' | 'expert' | 'github-copilot';
 type Cert = { code: string; name: string; url: string; passed: boolean; badge: Badge; progress?: number };
 
 const badgeAlt: Record<Badge, string> = {
   fundamentals: 'Microsoft Certified Fundamentals badge',
   associate: 'Microsoft Certified Associate badge',
+  expert: 'Microsoft Certified Expert badge',
   'github-copilot': 'GitHub Copilot badge',
 };
 
@@ -12,11 +13,12 @@ const certs: Cert[] = [
   { code: 'PL-900', name: 'Power Platform Fundamentals', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/43419196C529DCA0?sharingId=1A27609688BD495', passed: true, badge: 'fundamentals' },
   { code: 'AI-901', name: 'Azure AI Fundamentals', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/40CD3D0D308736BB?sharingId=1A27609688BD495', passed: true, badge: 'fundamentals' },
   { code: 'PL-200', name: 'Power Platform Functional Consultant', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/C964EAAA8245970C?sharingId=1A27609688BD495', passed: true, badge: 'associate' },
-  { code: 'AB-410', name: 'Intelligent App Builder', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/6235AF65AA683622?sharingId=1A27609688BD495', passed: true, badge: 'associate' },
+  { code: 'AB-410', name: 'Intelligent Apps Builder', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/6235AF65AA683622?sharingId=1A27609688BD495', passed: true, badge: 'associate' },
   { code: 'AB-620', name: 'AI Agent Builder', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/C12A07B35DCA44DD?sharingId=1A27609688BD495', passed: true, badge: 'associate' },
   { code: 'PL-400', name: 'Power Platform Developer', url: 'https://learn.microsoft.com/api/credentials/share/en-gb/LukeBryson-4423/DDB5EB10FBA45D88?sharingId=1A27609688BD495', passed: true, badge: 'associate' },
   { code: 'AI-103', name: 'Azure AI Apps and Agents Developer', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/8597D4482637AF34?sharingId=1A27609688BD495', passed: true, badge: 'associate' },
   { code: 'GH-300', name: 'GitHub Copilot', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/D21A756FEFB6A1E1?sharingId=1A27609688BD495', passed: true, badge: 'github-copilot' },
+  { code: 'AB-100', name: 'Agentic AI Business Solutions Architect', url: 'https://learn.microsoft.com/api/credentials/share/en-us/LukeBryson-4423/353861BB06ABEFDD?sharingId=1A27609688BD495', passed: true, badge: 'expert' },
 ];
 ---
 
